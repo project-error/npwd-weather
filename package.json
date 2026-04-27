@@ -1,0 +1,16 @@
+{
+  "name": "npwd-weather",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs && cd web && npx vite build",
+    "build:game": "node scripts/build.mjs",
+    "build:web": "cd web && npx vite build",
+    "dev": "node scripts/build.mjs --watch"
+  },
+  "devDependencies": {
+    "esbuild": "^0.15.15",
+    "typescript": "^5.4.5"
+  }
+}
