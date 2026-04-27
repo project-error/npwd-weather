@@ -62,3 +62,18 @@ jobs:
             ```
             npwd-store install weather
             ```
+
+      - name: Update registry
+        uses: peter-evans/repository-dispatch@v3
+        with:
+          token: ${{ secrets.REGISTRY_PAT }}
+          repository: project-error/npwd-registry
+          event-type: app-release
+          client-payload: |
+            {
+              "id": "weather",
+              "version": "${{ github.ref_name }}",
+              "downloadUrl": "https://github.com/${{ github.repository }}/releases/download/${{ github.ref_name }}/${{ steps.meta.outputs.name }}.zip",
+              "sha256": "${{ steps.hash.outputs.sha256 }}",
+              "releasedAt": "${{ github.event.head_commit.timestamp }}"
+            }
