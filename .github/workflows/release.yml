@@ -29,11 +29,13 @@ jobs:
       - name: Build NUI bundle
         run: cd web && npx vite build
 
-      - name: Get resource name
+      - name: Get metadata
         id: meta
         run: |
           NAME=$(node -p "require('./package.json').name")
+          VERSION=${GITHUB_REF_NAME#v}
           echo "name=$NAME" >> "$GITHUB_OUTPUT"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
       - name: Package release
         run: |
@@ -72,7 +74,7 @@ jobs:
           client-payload: |
             {
               "id": "weather",
-              "version": "${{ github.ref_name }}",
+              "version": "${{ steps.meta.outputs.version }}",
               "downloadUrl": "https://github.com/${{ github.repository }}/releases/download/${{ github.ref_name }}/${{ steps.meta.outputs.name }}.zip",
               "sha256": "${{ steps.hash.outputs.sha256 }}",
               "releasedAt": "${{ github.event.head_commit.timestamp }}"
